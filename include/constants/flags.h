@@ -52,7 +52,7 @@
 #else
 
 #define FLAG_HIDE_FLASHBACK_DRATINI    0x20 // Hides the Dratini in the opening flashback
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
+#define FLAG_HIDE_FLASHBACK_FEEBAS     0x21 // Hides the Feebas Grandpa fishes up in the opening flashback
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag

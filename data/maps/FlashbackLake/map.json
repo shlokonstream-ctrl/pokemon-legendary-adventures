@@ -19,9 +19,9 @@
       "local_id": "LOCALID_FLASHBACK_GRANDPA",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
       "x": 38,
-      "y": 4,
+      "y": 15,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_FLASHBACK_DRATINI",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(DRATINI)",
-      "x": 41,
-      "y": 4,
+      "x": 40,
+      "y": 3,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -42,6 +42,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_FLASHBACK_DRATINI"
+    },
+    {
+      "local_id": "LOCALID_FLASHBACK_FEEBAS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FEEBAS)",
+      "x": 40,
+      "y": 5,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_FLASHBACK_FEEBAS"
     }
   ],
   "warp_events": [],
