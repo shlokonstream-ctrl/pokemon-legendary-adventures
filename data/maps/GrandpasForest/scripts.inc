@@ -37,6 +37,13 @@ GrandpasForest_EventScript_FirstQuest::
 	msgbox GrandpasForest_Text_QuestHi, MSGBOX_DEFAULT
 	msgbox GrandpasForest_Text_QuestNeedThis, MSGBOX_DEFAULT
 	giveitem ITEM_QUEST_BOOK
+	playfanfare MUS_OBTAIN_ITEM
+	message GrandpasForest_Text_GotRunningShoes
+	waitfanfare
+	waitbuttonpress
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	msgbox GrandpasForest_Text_HowToRun, MSGBOX_DEFAULT
 	setvar VAR_QUEST_STATE, 1
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -101,6 +108,12 @@ GrandpasForest_Text_QuestFindIt:
 	.string "Pokémon that has been terrorizing\l"
 	.string "the townspeople. Everything you need\l"
 	.string "will be provided by the town's folk!$"
+
+GrandpasForest_Text_GotRunningShoes:
+	.string "{PLAYER} received the Running Shoes!$"
+
+GrandpasForest_Text_HowToRun:
+	.string "Hold the B Button to run.$"
 
 GrandpasForest_Text_QuestNowGo:
 	.string "Now go…$"
