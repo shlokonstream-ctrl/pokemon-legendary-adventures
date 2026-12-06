@@ -917,47 +917,47 @@ static const struct SearchMenuItem sSearchMenuItems[SEARCH_COUNT] =
     {
         .description = sText_ListByType,
         .titleBgX = 0,
-        .titleBgY = 6,
+        .titleBgY = 2,
         .titleBgWidth = 5,
         .selectionBgX = 5,
-        .selectionBgY = 6,
+        .selectionBgY = 2,
         .selectionBgWidth = 6,
     },
     [SEARCH_TYPE_RIGHT] =
     {
         .description = sText_ListByType,
         .titleBgX = 0,
-        .titleBgY = 6,
+        .titleBgY = 2,
         .titleBgWidth = 5,
         .selectionBgX = 11,
-        .selectionBgY = 6,
+        .selectionBgY = 2,
         .selectionBgWidth = 6,
     },
     [SEARCH_ORDER] =
     {
         .description = sText_SelectPokedexListingMode,
         .titleBgX = 0,
-        .titleBgY = 8,
+        .titleBgY = 4,
         .titleBgWidth = 5,
         .selectionBgX = 5,
-        .selectionBgY = 8,
+        .selectionBgY = 4,
         .selectionBgWidth = 12,
     },
     [SEARCH_MODE] =
     {
         .description = sText_SelectPokedexMode,
         .titleBgX = 0,
-        .titleBgY = 10,
+        .titleBgY = 6,
         .titleBgWidth = 5,
         .selectionBgX = 5,
-        .selectionBgY = 10,
+        .selectionBgY = 6,
         .selectionBgWidth = 12,
     },
     [SEARCH_OK] =
     {
         .description = sText_ExecuteSearchSwitch,
         .titleBgX = 0,
-        .titleBgY = 12,
+        .titleBgY = 8,
         .titleBgWidth = 5,
         .selectionBgX = 0,
         .selectionBgY = 0,
@@ -986,13 +986,13 @@ static const u8 sSearchMovementMap_SearchNatDex[SEARCH_COUNT][4] =
     {
         0xFF,
         SEARCH_TYPE_RIGHT,
-        SEARCH_COLOR,
+        0xFF,
         SEARCH_ORDER
     },
     [SEARCH_TYPE_RIGHT] =
     {   SEARCH_TYPE_LEFT,
         0xFF,
-        SEARCH_COLOR,
+        0xFF,
         SEARCH_ORDER
     },
     [SEARCH_ORDER] =
@@ -5217,7 +5217,7 @@ static void Task_HandleSearchTopBarInput(u8 taskId)
         {
         case SEARCH_TOPBAR_SEARCH:
             PlaySE(SE_PIN);
-            gTasks[taskId].tMenuItem = SEARCH_NAME;
+            gTasks[taskId].tMenuItem = SEARCH_TYPE_LEFT; // Legendary Adventures: no name/color filters
             gTasks[taskId].func = Task_SwitchToSearchMenu;
             break;
         case SEARCH_TOPBAR_SHIFT:
@@ -5357,8 +5357,8 @@ static void Task_StartPokedexSearch(u8 taskId)
 {
     u8 region = GetSearchModeSelection(taskId, SEARCH_MODE);
     u8 order = GetSearchModeSelection(taskId, SEARCH_ORDER);
-    u8 abcGroup = GetSearchModeSelection(taskId, SEARCH_NAME);
-    enum BodyColor bodyColor = GetSearchModeSelection(taskId, SEARCH_COLOR);
+    u8 abcGroup = 0xFF; // name and color filters removed
+    enum BodyColor bodyColor = 0xFF;
     enum Type type1 = GetSearchModeSelection(taskId, SEARCH_TYPE_LEFT);
     enum Type type2 = GetSearchModeSelection(taskId, SEARCH_TYPE_RIGHT);
 
@@ -5606,8 +5606,6 @@ static void SetInitialSearchMenuBgHighlights(u8 topBarItem)
         DrawSearchMenuItemBgHighlight(SEARCH_BG_SEARCH, FALSE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_SHIFT, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_CANCEL, TRUE, FALSE);
-        DrawSearchMenuItemBgHighlight(SEARCH_BG_NAME, TRUE, FALSE);
-        DrawSearchMenuItemBgHighlight(SEARCH_BG_COLOR, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_TITLE, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_SELECTION_LEFT, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_SELECTION_RIGHT, TRUE, FALSE);
@@ -5619,8 +5617,6 @@ static void SetInitialSearchMenuBgHighlights(u8 topBarItem)
         DrawSearchMenuItemBgHighlight(SEARCH_BG_SEARCH, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_SHIFT, FALSE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_CANCEL, TRUE, FALSE);
-        DrawSearchMenuItemBgHighlight(SEARCH_BG_NAME, TRUE, TRUE);
-        DrawSearchMenuItemBgHighlight(SEARCH_BG_COLOR, TRUE, TRUE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_TITLE, TRUE, TRUE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_SELECTION_LEFT, TRUE, TRUE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_SELECTION_RIGHT, TRUE, TRUE);
@@ -5632,8 +5628,6 @@ static void SetInitialSearchMenuBgHighlights(u8 topBarItem)
         DrawSearchMenuItemBgHighlight(SEARCH_BG_SEARCH, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_SHIFT, TRUE, FALSE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_CANCEL, FALSE, FALSE);
-        DrawSearchMenuItemBgHighlight(SEARCH_BG_NAME, TRUE, TRUE);
-        DrawSearchMenuItemBgHighlight(SEARCH_BG_COLOR, TRUE, TRUE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_TITLE, TRUE, TRUE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_SELECTION_LEFT, TRUE, TRUE);
         DrawSearchMenuItemBgHighlight(SEARCH_BG_TYPE_SELECTION_RIGHT, TRUE, TRUE);
@@ -5689,26 +5683,18 @@ void PrintSelectedSearchParameters(u8 taskId)
 
     ClearSearchMenuRect(40, 16, 96, 80);
 
-    searchParamId = gTasks[taskId].tCursorPos_Name + gTasks[taskId].tScrollOffset_Name;
-    PrintSearchText(sDexSearchNameOptions[searchParamId].title, 0x2D, 0x11);
-
-    searchParamId = gTasks[taskId].tCursorPos_Color + gTasks[taskId].tScrollOffset_Color;
-    PrintSearchText(sDexSearchColorOptions[searchParamId].title, 0x2D, 0x21);
-
+    // Legendary Adventures: only TYPE, ORDER and region (MODE) rows remain.
     searchParamId = gTasks[taskId].tCursorPos_TypeLeft + gTasks[taskId].tScrollOffset_TypeLeft;
-    PrintSearchTextToFit(sDexSearchTypeOptions[searchParamId].title, 0x2D, 0x31, 38);
+    PrintSearchTextToFit(sDexSearchTypeOptions[searchParamId].title, 0x2D, 0x11, 38);
 
     searchParamId = gTasks[taskId].tCursorPos_TypeRight + gTasks[taskId].tScrollOffset_TypeRight;
-    PrintSearchTextToFit(sDexSearchTypeOptions[searchParamId].title, 0x5D, 0x31, 38);
+    PrintSearchTextToFit(sDexSearchTypeOptions[searchParamId].title, 0x5D, 0x11, 38);
 
     searchParamId = gTasks[taskId].tCursorPos_Order + gTasks[taskId].tScrollOffset_Order;
-    PrintSearchText(sDexOrderOptions[searchParamId].title, 0x2D, 0x41);
+    PrintSearchText(sDexOrderOptions[searchParamId].title, 0x2D, 0x21);
 
-    if (IsNationalPokedexEnabled())
-    {
-        searchParamId = gTasks[taskId].tCursorPos_Mode + gTasks[taskId].tScrollOffset_Mode;
-        PrintSearchText(sDexModeOptions[searchParamId].title, 0x2D, 0x51);
-    }
+    searchParamId = gTasks[taskId].tCursorPos_Mode + gTasks[taskId].tScrollOffset_Mode;
+    PrintSearchText(sDexModeOptions[searchParamId].title, 0x2D, 0x31);
 }
 
 static void DrawOrEraseSearchParameterBox(bool8 erase)
