@@ -679,6 +679,24 @@
       "var": "VAR_GRANDPAS_LAB_STATE",
       "var_value": "0",
       "script": "GrandpasForest_EventScript_NorthBlockerTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 44,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "GrandpasForest_EventScript_EastBlockerTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 44,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "GrandpasForest_EventScript_EastBlockerTrigger"
     }
   ],
   "bg_events": []

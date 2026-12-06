@@ -48,9 +48,9 @@ GrandpasForest_North_EventScript_SkittyBattle::
 	applymovement LOCALID_TUTORIAL_SKITTY, Common_Movement_Delay48
 	waitmovement 0
 	special SavePlayerParty
-	givemon SPECIES_PIKACHU, 10
+	givemon SPECIES_PIKACHU, 5
 	setflag FLAG_TUTORIAL_GUARANTEED_CATCH
-	setwildbattle SPECIES_SKITTY, 3
+	setwildbattle SPECIES_SKITTY, 4
 	dowildbattle
 	clearflag FLAG_TUTORIAL_GUARANTEED_CATCH
 	specialvar VAR_RESULT, GetBattleOutcome
