@@ -95,6 +95,22 @@ GrandpasForest_EventScript_NorthBlockerTrigger::
 	releaseall
 	end
 
+GrandpasForest_EventScript_EastBlocker::
+	msgbox GrandpasForest_Text_EastBlocked, MSGBOX_NPC
+	end
+
+GrandpasForest_EventScript_EastBlockerTrigger::
+	lockall
+	applymovement LOCALID_GRANDPAS_FOREST_EAST_BLOCKER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox GrandpasForest_Text_EastBlocked, MSGBOX_DEFAULT
+	applymovement LOCALID_PLAYER, GrandpasForest_Movement_StepLeft
+	waitmovement 0
+	applymovement LOCALID_GRANDPAS_FOREST_EAST_BLOCKER, Common_Movement_FaceLeft
+	waitmovement 0
+	releaseall
+	end
+
 GrandpasForest_Movement_StepDown:
 	walk_down
 	step_end
