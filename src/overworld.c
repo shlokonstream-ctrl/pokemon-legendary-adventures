@@ -1994,9 +1994,33 @@ void CB2_LoadMap(void)
     gMain.savedCallback = CB2_LoadMap2;
 }
 
+// Legendary Adventures: autosave after each warp, while the screen is still black.
+// Waits for the first manual save if another save file is already on the cartridge,
+// so starting a new game never silently overwrites an old file.
+static void TryAutoSave(void)
+{
+    if (gWirelessCommType != 0 || gReceivedRemoteLinkPlayers || InBattlePyramid() || InTrainerHillChallenge())
+        return;
+
+    if (gDifferentSaveFile == TRUE)
+    {
+        if (gSaveFileStatus != SAVE_STATUS_EMPTY && gSaveFileStatus != SAVE_STATUS_CORRUPT)
+            return;
+        SaveMapView();
+        if (TrySavingData(SAVE_OVERWRITE_DIFFERENT_FILE) == SAVE_STATUS_OK)
+            gDifferentSaveFile = FALSE;
+    }
+    else
+    {
+        SaveMapView();
+        TrySavingData(SAVE_NORMAL);
+    }
+}
+
 static void CB2_LoadMap2(void)
 {
     DoMapLoadLoop(&gMain.state);
+    TryAutoSave();
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);
     SetMainCallback2(CB2_Overworld);
