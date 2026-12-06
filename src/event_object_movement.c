@@ -1,4 +1,5 @@
 #include "global.h"
+#include "player_outfit.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -3355,7 +3356,10 @@ static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *spritePalette
         return paletteNum;
     paletteNum = LoadSpritePalette(spritePalette);
     if (paletteNum != 0xFF)
+    {
+        PlayerOutfit_PatchObjectPalette(spritePalette->tag, paletteNum);
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    }
     return paletteNum;
 }
 
@@ -3365,6 +3369,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
     LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+    PlayerOutfit_PatchObjectPalette(paletteTag, paletteSlot);
 }
 
 void PatchObjectPaletteRange(const u16 *paletteTags, u8 minSlot, u8 maxSlot)

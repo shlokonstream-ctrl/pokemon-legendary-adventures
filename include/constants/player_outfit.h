@@ -1,0 +1,18 @@
+#ifndef GUARD_CONSTANTS_PLAYER_OUTFIT_H
+#define GUARD_CONSTANTS_PLAYER_OUTFIT_H
+
+// VAR_PLAYER_OUTFIT bit layout
+#define OUTFIT_BAG_COLOR_MASK   0x000F
+
+// Bag colors
+#define BAG_COLOR_DEFAULT  0 // original green
+#define BAG_COLOR_BLUE     1
+#define BAG_COLOR_RED      2
+#define BAG_COLOR_YELLOW   3
+#define BAG_COLOR_PINK     4
+#define BAG_COLOR_PURPLE   5
+#define BAG_COLOR_BLACK    6
+#define BAG_COLOR_WHITE    7
+#define BAG_COLOR_COUNT    8
+
+#endif // GUARD_CONSTANTS_PLAYER_OUTFIT_H
