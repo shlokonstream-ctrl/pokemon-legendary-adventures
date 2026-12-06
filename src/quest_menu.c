@@ -163,7 +163,7 @@ void CB2_OpenQuestMenu(void)
             Print(WIN_INFO, 16, FlagGet(FLAG_QUEST1_POKEMON_SEEN) ? sText_Name1 : sText_Name1Hidden);
             Print(WIN_INFO, 32, sText_InProgress);
             Print(WIN_INSTR, 0, sText_Instr1);
-            spriteId = CreateMonPicSprite(SPECIES_HYDREIGON, FALSE, 0, TRUE, 52, 64, 0, TAG_NONE);
+            spriteId = CreateMonPicSprite(SPECIES_HYDREIGON, FALSE, 0, TRUE, 52, 52, 0, TAG_NONE);
             gTasks[taskId].tSpriteId = spriteId;
             if (spriteId != 0xFFFF && !FlagGet(FLAG_QUEST1_POKEMON_SEEN))
             {
