@@ -100,3 +100,29 @@ GrandpasForest_North_Text_ThisIsAPokedex:
 GrandpasForest_North_Text_LetsGoToLab:
 	.string "Let's go to the lab. I have a\nsurprise for you.$"
 
+
+@ Grandpa's Dragonite (the Dratini from the flashback). Can't be caught.
+GrandpasForest_North_EventScript_Dragonite::
+	lock
+	faceplayer
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	waitmoncry
+	random 2
+	goto_if_eq VAR_RESULT, 1, GrandpasForest_North_EventScript_DragoniteMiss
+	msgbox GrandpasForest_North_Text_DragoniteGrown, MSGBOX_DEFAULT
+	release
+	end
+
+GrandpasForest_North_EventScript_DragoniteMiss::
+	msgbox GrandpasForest_North_Text_DragoniteMiss, MSGBOX_DEFAULT
+	release
+	end
+
+GrandpasForest_North_Text_DragoniteGrown:
+	.string "{PLAYER}: I saw you when you were just\n"
+	.string "a Dratini, look at how big you have\l"
+	.string "grown.$"
+
+GrandpasForest_North_Text_DragoniteMiss:
+	.string "{PLAYER}: You also miss Grandpa,\n"
+	.string "me too.$"
