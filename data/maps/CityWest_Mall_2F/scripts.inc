@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityWest_Mall_2F_MapScripts::
 	.byte 0
@@ -77,22 +77,22 @@ CityWest_Mall_2F_EventScript_Npc07::
 	end
 
 CityWest_Mall_2F_Text_Npc01:
-	.string "(LINE)$"
+	.string "I'm just here to stay out of the\nsun.$"
 
 CityWest_Mall_2F_Text_Npc02:
-	.string "(LINE)$"
+	.string "My mom is still shopping. She's\nbeen here for hours!$"
 
 CityWest_Mall_2F_Text_Npc03:
-	.string "(LINE)$"
+	.string "Rare Poké Balls are sold upstairs.\nHave a look!$"
 
 CityWest_Mall_2F_Text_Npc04:
-	.string "(LINE)$"
+	.string "I come here to people-watch. It's\nvery relaxing.$"
 
 CityWest_Mall_2F_Text_Npc05:
-	.string "(LINE)$"
+	.string "Shopping with your Pokémon is the\nbest!$"
 
 CityWest_Mall_2F_Text_Npc06:
-	.string "(LINE)$"
+	.string "I can't decide between two things.\nI'll buy both!$"
 
 CityWest_Mall_2F_Text_Npc07:
-	.string "(LINE)$"
+	.string "This mall is so clean and bright.$"

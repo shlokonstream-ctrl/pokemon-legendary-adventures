@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityWest_Mart_MapScripts::
 	.byte 0
@@ -44,10 +44,10 @@ CityWest_Mart_EventScript_Npc03::
 	end
 
 CityWest_Mart_Text_Npc01:
-	.string "(LINE)$"
+	.string "Stock up before you go on a long\ntrip!$"
 
 CityWest_Mart_Text_Npc02:
-	.string "(LINE)$"
+	.string "Potions are cheap, but they work\ngreat.$"
 
 CityWest_Mart_Text_Npc03:
-	.string "(LINE)$"
+	.string "I always carry a few Poké Balls\njust in case.$"

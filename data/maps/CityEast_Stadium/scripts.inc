@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityEast_Stadium_MapScripts::
 	.byte 0
@@ -36,25 +36,25 @@ CityEast_Stadium_EventScript_Npc08::
 	end
 
 CityEast_Stadium_Text_Npc01:
-	.string "(LINE)$"
+	.string "Welcome to the stadium! Isn't it\nhuge?$"
 
 CityEast_Stadium_Text_Npc02:
-	.string "(LINE)$"
+	.string "I'm waiting for my turn to battle.$"
 
 CityEast_Stadium_Text_Npc03:
-	.string "(LINE)$"
+	.string "Only the strongest trainers battle\nhere.$"
 
 CityEast_Stadium_Text_Npc04:
-	.string "(LINE)$"
+	.string "I've watched every match this\nweek!$"
 
 CityEast_Stadium_Text_Npc05:
-	.string "(LINE)$"
+	.string "My heart is racing. The next\nbattle starts soon!$"
 
 CityEast_Stadium_Text_Npc06:
-	.string "(LINE)$"
+	.string "I came to see the best trainers in\naction.$"
 
 CityEast_Stadium_Text_Npc07:
-	.string "(LINE)$"
+	.string "I'm studying other trainers'\nstrategies.$"
 
 CityEast_Stadium_Text_Npc08:
-	.string "(LINE)$"
+	.string "Win or lose, I'll do my best!$"

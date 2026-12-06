@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CitySouth_MapScripts::
 	.byte 0
@@ -124,91 +124,91 @@ CitySouth_EventScript_Npc30::
 	end
 
 CitySouth_Text_Npc01:
-	.string "(LINE)$"
+	.string "It's nice and quiet here, away\nfrom the busy shops.$"
 
 CitySouth_Text_Npc02:
-	.string "(LINE)$"
+	.string "This is a great neighborhood to\nraise a family.$"
 
 CitySouth_Text_Npc03:
-	.string "(LINE)$"
+	.string "I'm taking my Pokémon for its\nevening walk.$"
 
 CitySouth_Text_Npc04:
-	.string "(LINE)$"
+	.string "My neighbor's Pokémon keeps\nvisiting my garden.$"
 
 CitySouth_Text_Npc05:
-	.string "(LINE)$"
+	.string "I've lived here all my life. I\nlove this city.$"
 
 CitySouth_Text_Npc06:
-	.string "(LINE)$"
+	.string "The kids around here play in the\npark every day.$"
 
 CitySouth_Text_Npc07:
-	.string "(LINE)$"
+	.string "I'm heading to the mall later.\nNeed anything?$"
 
 CitySouth_Text_Npc08:
-	.string "(LINE)$"
+	.string "My house is the one with the red\nroof. Well, they all are...$"
 
 CitySouth_Text_Npc09:
-	.string "(LINE)$"
+	.string "Good morning! Or is it afternoon\nalready?$"
 
 CitySouth_Text_Npc10:
-	.string "(LINE)$"
+	.string "The trees here make the whole\nneighborhood feel calm.$"
 
 CitySouth_Text_Npc11:
-	.string "(LINE)$"
+	.string "I just moved here. Everyone is so\nfriendly!$"
 
 CitySouth_Text_Npc12:
-	.string "(LINE)$"
+	.string "My Pokémon loves napping in the\ngrass.$"
 
 CitySouth_Text_Npc13:
-	.string "(LINE)$"
+	.string "Sometimes I can hear the stadium\ncrowd all the way from here.$"
 
 CitySouth_Text_Npc14:
-	.string "(LINE)$"
+	.string "I'm looking for my Pokémon. It\nwandered off again!$"
 
 CitySouth_Text_Npc15:
-	.string "(LINE)$"
+	.string "This park is my favorite place to\nread.$"
 
 CitySouth_Text_Npc16:
-	.string "(LINE)$"
+	.string "Shh! My baby is sleeping.$"
 
 CitySouth_Text_Npc17:
-	.string "(LINE)$"
+	.string "I water the flowers every morning.$"
 
 CitySouth_Text_Npc18:
-	.string "(LINE)$"
+	.string "The best part of living here? The\nquiet.$"
 
 CitySouth_Text_Npc19:
-	.string "(LINE)$"
+	.string "I walk to the Pokémon Center\nwhenever my Pokémon feels tired.$"
 
 CitySouth_Text_Npc20:
-	.string "(LINE)$"
+	.string "Hello! Are you new around here?$"
 
 CitySouth_Text_Npc21:
-	.string "(LINE)$"
+	.string "My kids want a Pokémon of their\nown. Maybe next year.$"
 
 CitySouth_Text_Npc22:
-	.string "(LINE)$"
+	.string "I like watching the clouds from\nthis spot.$"
 
 CitySouth_Text_Npc23:
-	.string "(LINE)$"
+	.string "Every house here has its own\nlittle story.$"
 
 CitySouth_Text_Npc24:
-	.string "(LINE)$"
+	.string "The neighbors are planning a\npicnic in the park.$"
 
 CitySouth_Text_Npc25:
-	.string "(LINE)$"
+	.string "I used to battle a lot when I was\nyounger.$"
 
 CitySouth_Text_Npc26:
-	.string "(LINE)$"
+	.string "My Pokémon and I jog around the\nblock every day.$"
 
 CitySouth_Text_Npc27:
-	.string "(LINE)$"
+	.string "Be careful not to step on the\nflowers!$"
 
 CitySouth_Text_Npc28:
-	.string "(LINE)$"
+	.string "It's a long walk to the shops, but\nI don't mind.$"
 
 CitySouth_Text_Npc29:
-	.string "(LINE)$"
+	.string "I'm waiting for my friend to come\nout of their house.$"
 
 CitySouth_Text_Npc30:
-	.string "(LINE)$"
+	.string "What a peaceful day. I could stay\nhere forever.$"

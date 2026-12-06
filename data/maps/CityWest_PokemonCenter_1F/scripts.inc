@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityWest_PokemonCenter_1F_MapScripts::
 	.byte 0
@@ -24,10 +24,10 @@ CityWest_PokemonCenter_1F_EventScript_Npc03::
 	end
 
 CityWest_PokemonCenter_1F_Text_Npc01:
-	.string "(LINE)$"
+	.string "Your Pokémon will be good as new\nhere.$"
 
 CityWest_PokemonCenter_1F_Text_Npc02:
-	.string "(LINE)$"
+	.string "I come here every day after\ntraining.$"
 
 CityWest_PokemonCenter_1F_Text_Npc03:
-	.string "(LINE)$"
+	.string "The nurse here works so hard.$"

@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityEast_House3_MapScripts::
 	.byte 0
@@ -12,7 +12,7 @@ CityEast_House3_EventScript_Npc02::
 	end
 
 CityEast_House3_Text_Npc01:
-	.string "(LINE)$"
+	.string "Welcome to our home! Make yourself\ncomfortable.$"
 
 CityEast_House3_Text_Npc02:
-	.string "(LINE)$"
+	.string "Oh, a visitor! Please, come in.$"

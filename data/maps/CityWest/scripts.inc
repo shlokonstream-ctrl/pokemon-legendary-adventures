@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityWest_MapScripts::
 	.byte 0
@@ -124,91 +124,91 @@ CityWest_EventScript_Npc30::
 	end
 
 CityWest_Text_Npc01:
-	.string "(LINE)$"
+	.string "The mall has two whole floors of\nshops. I could spend all day in\pthere!$"
 
 CityWest_Text_Npc02:
-	.string "(LINE)$"
+	.string "If your Pokémon are tired, the\nPokémon Center will heal them for\pfree.$"
 
 CityWest_Text_Npc03:
-	.string "(LINE)$"
+	.string "I came here to buy Poké Balls, but\nI ended up buying snacks instead.$"
 
 CityWest_Text_Npc04:
-	.string "(LINE)$"
+	.string "This city never sleeps. There's\nalways someone walking around.$"
 
 CityWest_Text_Npc05:
-	.string "(LINE)$"
+	.string "My Pokémon loves the flower beds\nhere. It keeps sniffing them!$"
 
 CityWest_Text_Npc06:
-	.string "(LINE)$"
+	.string "The Mart sells Potions and Poké\nBalls. Don't forget to stock up!$"
 
 CityWest_Text_Npc07:
-	.string "(LINE)$"
+	.string "I'm waiting for my friend. They\nsaid they'd be here an hour ago...$"
 
 CityWest_Text_Npc08:
-	.string "(LINE)$"
+	.string "The second floor of the mall has\nrare kinds of Poké Balls.$"
 
 CityWest_Text_Npc09:
-	.string "(LINE)$"
+	.string "Have you seen the stadium to the\neast? It's enormous!$"
 
 CityWest_Text_Npc10:
-	.string "(LINE)$"
+	.string "I love window shopping. Buying\nthings is a different story...$"
 
 CityWest_Text_Npc11:
-	.string "(LINE)$"
+	.string "The houses down south are really\nnice. I wish I lived there.$"
 
 CityWest_Text_Npc12:
-	.string "(LINE)$"
+	.string "Shopping bags are heavy. I\nshould've brought a strong\pPokémon.$"
 
 CityWest_Text_Npc13:
-	.string "(LINE)$"
+	.string "Phew, I walked here all the way\nfrom the forest to the west.$"
 
 CityWest_Text_Npc14:
-	.string "(LINE)$"
+	.string "Big cities make me a little\nnervous. So many people!$"
 
 CityWest_Text_Npc15:
-	.string "(LINE)$"
+	.string "My little brother got lost in the\nmall again. Have you seen him?$"
 
 CityWest_Text_Npc16:
-	.string "(LINE)$"
+	.string "Full Heals and Revives are on the\nmall's second floor.$"
 
 CityWest_Text_Npc17:
-	.string "(LINE)$"
+	.string "Every time I come here, there's\nsomething new to see.$"
 
 CityWest_Text_Npc18:
-	.string "(LINE)$"
+	.string "I'm just taking a break. My feet\nhurt from all this walking.$"
 
 CityWest_Text_Npc19:
-	.string "(LINE)$"
+	.string "Do you train Pokémon? You look\nlike you do.$"
 
 CityWest_Text_Npc20:
-	.string "(LINE)$"
+	.string "The flags around here flutter so\nnicely in the wind.$"
 
 CityWest_Text_Npc21:
-	.string "(LINE)$"
+	.string "I heard the mall gets really busy\non weekends.$"
 
 CityWest_Text_Npc22:
-	.string "(LINE)$"
+	.string "My Pokémon and I come here every\nday for a walk.$"
 
 CityWest_Text_Npc23:
-	.string "(LINE)$"
+	.string "Hmm, did I leave the stove on at\nhome? Probably not...$"
 
 CityWest_Text_Npc24:
-	.string "(LINE)$"
+	.string "This is my favorite spot in the\ncity. It's so lively!$"
 
 CityWest_Text_Npc25:
-	.string "(LINE)$"
+	.string "I wanted to buy a gift, but I\ncan't decide what to get.$"
 
 CityWest_Text_Npc26:
-	.string "(LINE)$"
+	.string "Escape Ropes, Repels... I always\nforget something at the Mart.$"
 
 CityWest_Text_Npc27:
-	.string "(LINE)$"
+	.string "The Pokémon Center nurse is always\nso kind.$"
 
 CityWest_Text_Npc28:
-	.string "(LINE)$"
+	.string "I saw someone with a really rare\nPokémon earlier!$"
 
 CityWest_Text_Npc29:
-	.string "(LINE)$"
+	.string "The city's paths go west, east and\nsouth. Easy to get around!$"
 
 CityWest_Text_Npc30:
-	.string "(LINE)$"
+	.string "Hello there! Lovely weather today,\nisn't it?$"

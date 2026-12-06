@@ -1,4 +1,4 @@
-@ City (name pending). NPC lines are placeholders until Shlok writes them.
+@ City (name pending). NPC lines are basic generic dialogue (Shlok can replace them).
 
 CityEast_MapScripts::
 	.byte 0
@@ -124,91 +124,91 @@ CityEast_EventScript_Npc30::
 	end
 
 CityEast_Text_Npc01:
-	.string "(LINE)$"
+	.string "The stadium is the biggest\nbuilding I've ever seen!$"
 
 CityEast_Text_Npc02:
-	.string "(LINE)$"
+	.string "I'm here to watch the battles at\nthe stadium. So exciting!$"
 
 CityEast_Text_Npc03:
-	.string "(LINE)$"
+	.string "One day I'll battle in that\nstadium. Just you watch!$"
 
 CityEast_Text_Npc04:
-	.string "(LINE)$"
+	.string "The crowd at the stadium gets so\nloud, you can hear it from here.$"
 
 CityEast_Text_Npc05:
-	.string "(LINE)$"
+	.string "I lost my battle today. I'll train\nharder for next time.$"
 
 CityEast_Text_Npc06:
-	.string "(LINE)$"
+	.string "My Pokémon is warming up before we\ngo into the stadium.$"
 
 CityEast_Text_Npc07:
-	.string "(LINE)$"
+	.string "Did you see that last battle? It\nwas amazing!$"
 
 CityEast_Text_Npc08:
-	.string "(LINE)$"
+	.string "I sell snacks to stadium fans.\nBusiness is good today!$"
 
 CityEast_Text_Npc09:
-	.string "(LINE)$"
+	.string "Strong trainers come here from all\nover the world.$"
 
 CityEast_Text_Npc10:
-	.string "(LINE)$"
+	.string "I'm too nervous to go inside. What\nif I lose?$"
 
 CityEast_Text_Npc11:
-	.string "(LINE)$"
+	.string "My dad brings me here to watch\nbattles every week.$"
 
 CityEast_Text_Npc12:
-	.string "(LINE)$"
+	.string "The stadium lights look beautiful\nat night.$"
 
 CityEast_Text_Npc13:
-	.string "(LINE)$"
+	.string "Type matchups are the key to\nwinning. Never forget that!$"
 
 CityEast_Text_Npc14:
-	.string "(LINE)$"
+	.string "My Pokémon got so excited watching\nthe battles, it couldn't sit\pstill.$"
 
 CityEast_Text_Npc15:
-	.string "(LINE)$"
+	.string "I came all this way just to see\nthe stadium.$"
 
 CityEast_Text_Npc16:
-	.string "(LINE)$"
+	.string "I've been practicing my battle\npose. How does it look?$"
 
 CityEast_Text_Npc17:
-	.string "(LINE)$"
+	.string "The grass park here is a nice\nplace to relax after a battle.$"
 
 CityEast_Text_Npc18:
-	.string "(LINE)$"
+	.string "I'm waiting for the next match to\nstart.$"
 
 CityEast_Text_Npc19:
-	.string "(LINE)$"
+	.string "Battling is fun, but watching is\nfun too!$"
 
 CityEast_Text_Npc20:
-	.string "(LINE)$"
+	.string "Some trainers here are really,\nreally strong. Be careful!$"
 
 CityEast_Text_Npc21:
-	.string "(LINE)$"
+	.string "I'm cheering for my favorite\ntrainer today!$"
 
 CityEast_Text_Npc22:
-	.string "(LINE)$"
+	.string "Let your Pokémon rest before a big\nbattle.$"
 
 CityEast_Text_Npc23:
-	.string "(LINE)$"
+	.string "I got an autograph from a famous\ntrainer once!$"
 
 CityEast_Text_Npc24:
-	.string "(LINE)$"
+	.string "The stadium is east of the mall.\nYou can't miss it!$"
 
 CityEast_Text_Npc25:
-	.string "(LINE)$"
+	.string "My Pokémon won its first battle\ntoday. I'm so proud!$"
 
 CityEast_Text_Npc26:
-	.string "(LINE)$"
+	.string "I like to sit here and watch the\ntrainers go by.$"
 
 CityEast_Text_Npc27:
-	.string "(LINE)$"
+	.string "Everyone here talks about battles\nall day long.$"
 
 CityEast_Text_Npc28:
-	.string "(LINE)$"
+	.string "The flower beds by the stadium are\nso pretty.$"
 
 CityEast_Text_Npc29:
-	.string "(LINE)$"
+	.string "Do you think I could beat you in a\nbattle? Maybe someday!$"
 
 CityEast_Text_Npc30:
-	.string "(LINE)$"
+	.string "Whew! Big crowds today. Stay close\nto your Pokémon.$"
