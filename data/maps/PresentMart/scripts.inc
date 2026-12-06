@@ -24,10 +24,34 @@ PresentMart_EventScript_Intro::
 	msgbox PresentMart_Text_HardAtWork, MSGBOX_DEFAULT
 	msgbox PresentMart_Text_LetterForYou, MSGBOX_DEFAULT
 	giveitem ITEM_LETTER
-	@ TODO(story): what happens after the letter (Shlok).
 	setvar VAR_STORY_INTRO_STATE, 3
+	@ The letter from Mom.
+	call PresentMart_EventScript_BufferSonOrDaughter
+	msgbox PresentMart_Text_Letter, MSGBOX_DEFAULT
+PresentMart_EventScript_AskGoToGrandpas::
+	msgbox PresentMart_Text_GoToGrandpas, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PresentMart_EventScript_AskGoToGrandpas
+	fadescreen FADE_TO_BLACK
+	setvar VAR_STORY_INTRO_STATE, 4
+	warpsilent MAP_GRANDPAS_HOUSE, 3, 6
+	waitstate
 	releaseall
 	end
+
+@ STR_VAR_1 = "Son" or "Daughter", from the gender the player picked.
+PresentMart_EventScript_BufferSonOrDaughter::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, PresentMart_EventScript_BufferSon
+	call_if_eq VAR_RESULT, FEMALE, PresentMart_EventScript_BufferDaughter
+	return
+
+PresentMart_EventScript_BufferSon::
+	bufferstring STR_VAR_1, PresentMart_Text_Son
+	return
+
+PresentMart_EventScript_BufferDaughter::
+	bufferstring STR_VAR_1, PresentMart_Text_Daughter
+	return
 
 PresentMart_Movement_ManagerToCounter:
 	walk_up
@@ -67,11 +91,34 @@ PresentMart_Text_DaydreamingAgain:
 
 PresentMart_Text_HardAtWork:
 	.string "{PLAYER}: No, sir! Hard at work!!!\p"
-	.string "I sold 8 MEGABALLS today.$"
+	.string "I sold 8 GREAT BALLS today.$"
 
 PresentMart_Text_LetterForYou:
 	.string "MANAGER: Here. There is a letter\n"
 	.string "for you.$"
+
+PresentMart_Text_Son:
+	.string "Son$"
+
+PresentMart_Text_Daughter:
+	.string "Daughter$"
+
+PresentMart_Text_Letter:
+	.string "To: {PLAYER}\n"
+	.string "From: EMILY (Mom)\p"
+	.string "{STR_VAR_1}, it is disheartening to\n"
+	.string "give you such awful news.\p"
+	.string "Your Grandpa passed away this\n"
+	.string "morning.\p"
+	.string "I wish you would visit his old\n"
+	.string "house as soon as you can.\p"
+	.string "He has left his possessions\n"
+	.string "for you.\p"
+	.string "Take care,\n"
+	.string "Mom.$"
+
+PresentMart_Text_GoToGrandpas:
+	.string "Go to your Grandpa's place?$"
 
 PresentMart_Text_ManagerIdle:
 	.string "MANAGER: (IDLE LINE)\n"
