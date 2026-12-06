@@ -9327,12 +9327,23 @@
     {
       "id": "LAYOUT_GRANDPAS_FOREST",
       "name": "GrandpasForest_Layout",
-      "width": 34,
-      "height": 26,
+      "width": 48,
+      "height": 36,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Petalburg",
       "border_filepath": "data/layouts/GrandpasForest/border.bin",
       "blockdata_filepath": "data/layouts/GrandpasForest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GRANDPAS_HOUSE_2F",
+      "name": "GrandpasHouse_2F_Layout",
+      "width": 15,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/GrandpasHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/GrandpasHouse_2F/map.bin",
       "layout_version": "emerald"
     }
   ]

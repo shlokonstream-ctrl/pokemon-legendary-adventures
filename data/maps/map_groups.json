@@ -1165,7 +1165,10 @@
   "gMapGroup_Story": [
     "FlashbackLake",
     "PresentMart",
-    "GrandpasHouse",
-    "GrandpasForest"
+    "GrandpasHouse_1F",
+    "GrandpasForest",
+    "GrandpasHouse_2F",
+    "GrandpasHouse_3F",
+    "GrandpasLab"
   ]
 }

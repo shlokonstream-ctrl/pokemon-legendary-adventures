@@ -33,7 +33,7 @@ PresentMart_EventScript_AskGoToGrandpas::
 	goto_if_eq VAR_RESULT, NO, PresentMart_EventScript_AskGoToGrandpas
 	fadescreen FADE_TO_BLACK
 	setvar VAR_STORY_INTRO_STATE, 4
-	warpsilent MAP_GRANDPAS_FOREST, 16, 9
+	warpsilent MAP_GRANDPAS_FOREST, 21, 13
 	waitstate
 	releaseall
 	end
