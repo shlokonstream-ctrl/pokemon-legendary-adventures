@@ -638,3 +638,4 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special RefreshPlayerOutfit
 	def_special SetPlayerOutfitColor
+	def_special OpenQuestBookFromScript

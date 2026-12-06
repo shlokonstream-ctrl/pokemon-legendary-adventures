@@ -1171,6 +1171,11 @@
     "GrandpasForest_East",
     "GrandpasHouse_2F",
     "GrandpasHouse_3F",
-    "GrandpasLab"
+    "GrandpasLab",
+    "ZinniaTown",
+    "ZinniaTown_PokemonCenter_1F",
+    "ZinniaTown_Mart",
+    "ZinniaTown_House1",
+    "ZinniaTown_House2"
   ]
 }

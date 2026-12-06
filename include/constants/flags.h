@@ -60,9 +60,9 @@
 #define FLAG_HIDE_NORTH_ASSISTANT      0x26 // Hides the lab assistant in the meadow north of the property
 #define FLAG_HIDE_LAB_ASSISTANT        0x27 // Hides the lab assistant inside the lab while he is outside
 #define FLAG_HIDE_FOREST_NORTH_BLOCKER 0x28 // Hides the NPC blocking the north exit of Grandpa's property
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
+#define FLAG_HIDE_QUEST_ASSISTANT    0x29
+#define FLAG_QUEST1_POKEMON_SEEN    0x2A // Quest Book shows Hydreigon's name
+#define FLAG_HIDE_FLY_DRAGONITE    0x2B
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag

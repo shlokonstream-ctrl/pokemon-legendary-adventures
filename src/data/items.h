@@ -14419,6 +14419,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
+    [ITEM_QUEST_BOOK] =
+    {
+        .name = ITEM_NAME("Quest Book"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Holds the quests\n"
+            "Grandpa's lab\n"
+            "has given you."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_FameChecker,
+        .iconPalette = gItemIconPalette_FameChecker,
+    },
+
     [ITEM_LETTER] =
     {
         .name = ITEM_NAME("Letter"),

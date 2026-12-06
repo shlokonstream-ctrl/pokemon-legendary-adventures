@@ -625,6 +625,34 @@
       "script": "GrandpasForest_EventScript_EastBlocker",
       "flag": "0",
       "local_id": "LOCALID_GRANDPAS_FOREST_EAST_BLOCKER"
+    },
+    {
+      "local_id": "LOCALID_QUEST_ASSISTANT",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_2",
+      "x": 31,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_QUEST_ASSISTANT"
+    },
+    {
+      "local_id": "LOCALID_FLY_DRAGONITE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DRAGONITE)",
+      "x": 35,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_FLY_DRAGONITE"
     }
   ],
   "warp_events": [

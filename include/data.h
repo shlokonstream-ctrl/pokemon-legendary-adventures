@@ -8,6 +8,7 @@
 #include "difficulty.h"
 #include "debug.h"
 #include "player_outfit.h"
+#include "quest_menu.h"
 
 #define MAX_TRAINER_ITEMS 4
 
