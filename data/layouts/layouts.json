@@ -9345,6 +9345,17 @@
       "border_filepath": "data/layouts/GrandpasHouse_2F/border.bin",
       "blockdata_filepath": "data/layouts/GrandpasHouse_2F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GRANDPAS_FOREST_NORTH",
+      "name": "GrandpasForest_North_Layout",
+      "width": 48,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/GrandpasForest_North/border.bin",
+      "blockdata_filepath": "data/layouts/GrandpasForest_North/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

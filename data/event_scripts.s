@@ -587,6 +587,7 @@ gStdScripts_End::
 	.include "data/maps/GrandpasHouse_3F/scripts.inc"
 	.include "data/maps/GrandpasLab/scripts.inc"
 	.include "data/maps/GrandpasForest/scripts.inc"
+	.include "data/maps/GrandpasForest_North/scripts.inc"
 	.include "data/maps/Route104_Prototype/scripts.inc"
 	.include "data/maps/Route104_PrototypePrettyPetalFlowerShop/scripts.inc"
 	.include "data/maps/Route109_SeashoreHouse/scripts.inc"

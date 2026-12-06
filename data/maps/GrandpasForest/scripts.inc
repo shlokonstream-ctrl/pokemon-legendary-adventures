@@ -3,7 +3,23 @@
 @ Layout is built from the General + Petalburg tilesets.
 
 GrandpasForest_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GrandpasForest_OnTransition
 	.byte 0
+
+@ The north exit opens once the lab assistant takes the player out for the
+@ catching tutorial.
+GrandpasForest_OnTransition:
+	call_if_eq VAR_GRANDPAS_LAB_STATE, 0, GrandpasForest_EventScript_CloseNorth
+	call_if_ne VAR_GRANDPAS_LAB_STATE, 0, GrandpasForest_EventScript_OpenNorth
+	end
+
+GrandpasForest_EventScript_CloseNorth::
+	clearflag FLAG_HIDE_FOREST_NORTH_BLOCKER
+	return
+
+GrandpasForest_EventScript_OpenNorth::
+	setflag FLAG_HIDE_FOREST_NORTH_BLOCKER
+	return
 
 GrandpasForest_EventScript_Pen_TAUROS::
 	lock
@@ -85,12 +101,8 @@ GrandpasForest_EventScript_NorthBlocker::
 
 GrandpasForest_EventScript_NorthBlockerTrigger::
 	lockall
-	applymovement LOCALID_GRANDPAS_FOREST_NORTH_BLOCKER, Common_Movement_FaceRight
-	waitmovement 0
 	msgbox GrandpasForest_Text_NorthBlocked, MSGBOX_DEFAULT
 	applymovement LOCALID_PLAYER, GrandpasForest_Movement_StepDown
-	waitmovement 0
-	applymovement LOCALID_GRANDPAS_FOREST_NORTH_BLOCKER, Common_Movement_FaceDown
 	waitmovement 0
 	releaseall
 	end

@@ -55,11 +55,11 @@
 #define FLAG_HIDE_FLASHBACK_FEEBAS     0x21 // Hides the Feebas Grandpa fishes up in the opening flashback
 #define FLAG_HIDE_LAB_WORKERS          0x22 // Hides the other lab workers until the first quest is done
 #define FLAG_HIDE_LAB_STARTER_BALLS    0x23 // Hides the five starter Poke Balls in the lab
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
+#define FLAG_TUTORIAL_GUARANTEED_CATCH 0x24 // Any Poke Ball always catches (Skitty catching tutorial)
+#define FLAG_HIDE_TUTORIAL_SKITTY      0x25 // Hides the tutorial Skitty north of Grandpa's property
+#define FLAG_HIDE_NORTH_ASSISTANT      0x26 // Hides the lab assistant in the meadow north of the property
+#define FLAG_HIDE_LAB_ASSISTANT        0x27 // Hides the lab assistant inside the lab while he is outside
+#define FLAG_HIDE_FOREST_NORTH_BLOCKER 0x28 // Hides the NPC blocking the north exit of Grandpa's property
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag

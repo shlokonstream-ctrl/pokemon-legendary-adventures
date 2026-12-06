@@ -162,7 +162,7 @@
 #define VAR_CONTEST_TYPE                                 0x4088
 #define VAR_SECRET_BASE_INITIALIZED                      0x4089
 #define VAR_CONTEST_PRIZE_PICKUP                         0x408A
-#define VAR_GRANDPAS_LAB_STATE                           0x408B // 0 = nothing yet, 1 = catching tutorial + Pokedex done (choose starter), 2 = starter chosen, 3 = first quest done (other lab workers return)
+#define VAR_GRANDPAS_LAB_STATE                           0x408B // 0 = start, 1 = taken outside (explanation pending), 2 = catching the Skitty, 3 = back in lab (choose-line pending), 4 = choosing a starter, 5 = starter chosen, 6 = first quest done (other lab workers return)
 #define VAR_LITTLEROOT_HOUSES_STATE_BRENDAN              0x408C
 #define VAR_LITTLEROOT_RIVAL_STATE                       0x408D
 #define VAR_BOARD_BRINEY_BOAT_STATE                      0x408E
