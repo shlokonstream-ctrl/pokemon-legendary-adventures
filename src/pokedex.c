@@ -1179,11 +1179,53 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
     },
 };
 
+// Legendary Adventures: the MODE row filters the National Dex by region.
+enum DexRegion
+{
+    DEX_REGION_ALL,
+    DEX_REGION_KANTO,
+    DEX_REGION_JOHTO,
+    DEX_REGION_HOENN,
+    DEX_REGION_SINNOH,
+    DEX_REGION_UNOVA,
+    DEX_REGION_KALOS,
+    DEX_REGION_ALOLA,
+    DEX_REGION_GALAR,
+    DEX_REGION_HISUI,
+    DEX_REGION_PALDEA,
+    DEX_REGION_COUNT,
+};
+
 static const struct SearchOptionText sDexModeOptions[] =
 {
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
-    [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
+    [DEX_REGION_ALL]    = {COMPOUND_STRING("Every POKéMON in the\nNational POKéDEX."), COMPOUND_STRING("ALL REGIONS")},
+    [DEX_REGION_KANTO]  = {COMPOUND_STRING("POKéMON first found\nin KANTO."),  COMPOUND_STRING("KANTO")},
+    [DEX_REGION_JOHTO]  = {COMPOUND_STRING("POKéMON first found\nin JOHTO."),  COMPOUND_STRING("JOHTO")},
+    [DEX_REGION_HOENN]  = {COMPOUND_STRING("POKéMON first found\nin HOENN."),  COMPOUND_STRING("HOENN")},
+    [DEX_REGION_SINNOH] = {COMPOUND_STRING("POKéMON first found\nin SINNOH."), COMPOUND_STRING("SINNOH")},
+    [DEX_REGION_UNOVA]  = {COMPOUND_STRING("POKéMON first found\nin UNOVA."),  COMPOUND_STRING("UNOVA")},
+    [DEX_REGION_KALOS]  = {COMPOUND_STRING("POKéMON first found\nin KALOS."),  COMPOUND_STRING("KALOS")},
+    [DEX_REGION_ALOLA]  = {COMPOUND_STRING("POKéMON first found\nin ALOLA."),  COMPOUND_STRING("ALOLA")},
+    [DEX_REGION_GALAR]  = {COMPOUND_STRING("POKéMON first found\nin GALAR."),  COMPOUND_STRING("GALAR")},
+    [DEX_REGION_HISUI]  = {COMPOUND_STRING("POKéMON first found\nin HISUI."),  COMPOUND_STRING("HISUI")},
+    [DEX_REGION_PALDEA] = {COMPOUND_STRING("POKéMON first found\nin PALDEA."), COMPOUND_STRING("PALDEA")},
     {},
+};
+
+// Last National Dex number of each region (the previous entry + 1 is the first).
+static const u16 sDexRegionLastNum[DEX_REGION_COUNT] =
+{
+    [DEX_REGION_ALL]    = NATIONAL_DEX_COUNT,
+    [DEX_REGION_KANTO]  = NATIONAL_DEX_MEW,
+    [DEX_REGION_JOHTO]  = NATIONAL_DEX_CELEBI,
+    [DEX_REGION_HOENN]  = NATIONAL_DEX_DEOXYS,
+    [DEX_REGION_SINNOH] = NATIONAL_DEX_ARCEUS,
+    [DEX_REGION_UNOVA]  = NATIONAL_DEX_GENESECT,
+    [DEX_REGION_KALOS]  = NATIONAL_DEX_VOLCANION,
+    [DEX_REGION_ALOLA]  = NATIONAL_DEX_MELMETAL,
+    [DEX_REGION_GALAR]  = NATIONAL_DEX_CALYREX,
+    [DEX_REGION_HISUI]  = NATIONAL_DEX_ENAMORUS,
+    [DEX_REGION_PALDEA] = NATIONAL_DEX_COUNT,
 };
 
 static const struct SearchOptionText sDexOrderOptions[] =
@@ -1252,7 +1294,6 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
     {},
 };
 
-static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NATIONAL};
 static const u8 sOrderOptions[] =
 {
     ORDER_NUMERICAL,
@@ -1360,7 +1401,7 @@ void ResetPokedex(void)
 
     sLastSelectedPokemon = 0;
     sPokeBallRotation = POKEBALL_ROTATION_TOP;
-    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
+    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_NATIONAL;
     gSaveBlock2Ptr->pokedex.order = 0;
     gSaveBlock2Ptr->pokedex.nationalMagic = 0;
     gSaveBlock2Ptr->pokedex.unknown2 = 0;
@@ -1404,8 +1445,8 @@ void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->pokemonListCount = 0;
     pokedexView->selectedPokemon = 0;
     pokedexView->selectedPokemonBackup = 0;
-    pokedexView->dexMode = DEX_MODE_HOENN;
-    pokedexView->dexModeBackup = DEX_MODE_HOENN;
+    pokedexView->dexMode = DEX_MODE_NATIONAL;
+    pokedexView->dexModeBackup = DEX_MODE_NATIONAL;
     pokedexView->dexOrder = ORDER_NUMERICAL;
     pokedexView->dexOrderBackup = ORDER_NUMERICAL;
     pokedexView->seenCount = 0;
@@ -4902,18 +4943,21 @@ u16 CreateSizeScreenTrainerPic(u16 species, s16 x, s16 y, s8 paletteSlot)
     return CreateTrainerPicSprite(species, TRUE, x, y, paletteSlot, TAG_NONE);
 }
 
-static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bodyColor, enum Type type1, enum Type type2)
+static int DoPokedexSearch(u8 region, u8 order, u8 abcGroup, enum BodyColor bodyColor, enum Type type1, enum Type type2)
 {
     enum Species species;
     u16 i;
     u16 resultsCount;
     enum Type types[2];
 
-    CreatePokedexList(dexMode, order);
+    CreatePokedexList(DEX_MODE_NATIONAL, order);
 
     for (i = 0, resultsCount = 0; i < NATIONAL_DEX_COUNT; i++)
     {
-        if (sPokedexView->pokedexList[i].seen)
+        u16 dexNum = sPokedexView->pokedexList[i].dexNum;
+        if (sPokedexView->pokedexList[i].seen
+         && (region == DEX_REGION_ALL || region >= DEX_REGION_COUNT
+          || (dexNum > sDexRegionLastNum[region - 1] && dexNum <= sDexRegionLastNum[region])))
         {
             sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
             resultsCount++;
@@ -5252,9 +5296,7 @@ static void Task_HandleSearchMenuInput(u8 taskId)
                 sPokedexView->pokeBallRotationBackup = POKEBALL_ROTATION_TOP;
                 sLastSelectedPokemon = 0;
                 sPokedexView->selectedPokemonBackup = 0;
-                gSaveBlock2Ptr->pokedex.mode = GetSearchModeSelection(taskId, SEARCH_MODE);
-                if (!IsNationalPokedexEnabled())
-                    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
+                gSaveBlock2Ptr->pokedex.mode = DEX_MODE_NATIONAL;
                 sPokedexView->dexModeBackup = gSaveBlock2Ptr->pokedex.mode;
                 gSaveBlock2Ptr->pokedex.order = GetSearchModeSelection(taskId, SEARCH_ORDER);
                 sPokedexView->dexOrderBackup = gSaveBlock2Ptr->pokedex.order;
@@ -5313,14 +5355,14 @@ static void Task_HandleSearchMenuInput(u8 taskId)
 
 static void Task_StartPokedexSearch(u8 taskId)
 {
-    u8 dexMode = GetSearchModeSelection(taskId, SEARCH_MODE);
+    u8 region = GetSearchModeSelection(taskId, SEARCH_MODE);
     u8 order = GetSearchModeSelection(taskId, SEARCH_ORDER);
     u8 abcGroup = GetSearchModeSelection(taskId, SEARCH_NAME);
     enum BodyColor bodyColor = GetSearchModeSelection(taskId, SEARCH_COLOR);
     enum Type type1 = GetSearchModeSelection(taskId, SEARCH_TYPE_LEFT);
     enum Type type2 = GetSearchModeSelection(taskId, SEARCH_TYPE_RIGHT);
 
-    DoPokedexSearch(dexMode, order, abcGroup, bodyColor, type1, type2);
+    DoPokedexSearch(region, order, abcGroup, bodyColor, type1, type2);
     gTasks[taskId].func = Task_WaitAndCompleteSearch;
 }
 
@@ -5351,7 +5393,7 @@ static void Task_SearchCompleteWaitForInput(u8 taskId)
         {
             // Return to dex list and show search results
             sPokedexView->screenSwitchState = 1;
-            sPokedexView->dexMode = GetSearchModeSelection(taskId, SEARCH_MODE);
+            sPokedexView->dexMode = DEX_MODE_NATIONAL;
             sPokedexView->dexOrder = GetSearchModeSelection(taskId, SEARCH_ORDER);
             gTasks[taskId].func = Task_ExitSearch;
             PlaySE(SE_PC_OFF);
@@ -5731,7 +5773,7 @@ static u8 GetSearchModeSelection(u8 taskId, u8 option)
     default:
         return 0;
     case SEARCH_MODE:
-        return sPokedexModes[id];
+        return id; // DEX_REGION_*
     case SEARCH_ORDER:
         return sOrderOptions[id];
     case SEARCH_NAME:
@@ -5754,17 +5796,8 @@ void SetDefaultSearchModeAndOrder(u8 taskId)
 {
     u16 selected;
 
-    switch (sPokedexView->dexModeBackup)
-    {
-    default:
-    case DEX_MODE_HOENN:
-        selected = DEX_MODE_HOENN;
-        break;
-    case DEX_MODE_NATIONAL:
-        selected = DEX_MODE_NATIONAL;
-        break;
-    }
-    gTasks[taskId].tCursorPos_Mode = selected;
+    gTasks[taskId].tCursorPos_Mode = DEX_REGION_ALL;
+    gTasks[taskId].tScrollOffset_Mode = 0;
 
     switch (sPokedexView->dexOrderBackup)
     {

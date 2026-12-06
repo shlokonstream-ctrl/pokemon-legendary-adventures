@@ -234,6 +234,7 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    EnableNationalPokedex(); // Legendary Adventures uses the National Dex from the start
 }
 
 static void ResetMiniGamesRecords(void)
