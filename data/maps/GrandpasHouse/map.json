@@ -15,26 +15,22 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [],
-  "warp_events": [],
-  "coord_events": [
+  "warp_events": [
     {
-      "type": "trigger",
       "x": 3,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_STORY_INTRO_STATE",
-      "var_value": "4",
-      "script": "GrandpasHouse_EventScript_NotLeavingYet"
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GRANDPAS_FOREST",
+      "dest_warp_id": "0"
     },
     {
-      "type": "trigger",
       "x": 4,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_STORY_INTRO_STATE",
-      "var_value": "4",
-      "script": "GrandpasHouse_EventScript_NotLeavingYet"
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_GRANDPAS_FOREST",
+      "dest_warp_id": "0"
     }
   ],
+  "coord_events": [],
   "bg_events": []
 }

@@ -582,6 +582,7 @@ gStdScripts_End::
 	.include "data/maps/FlashbackLake/scripts.inc"
 	.include "data/maps/PresentMart/scripts.inc"
 	.include "data/maps/GrandpasHouse/scripts.inc"
+	.include "data/maps/GrandpasForest/scripts.inc"
 	.include "data/maps/Route104_Prototype/scripts.inc"
 	.include "data/maps/Route104_PrototypePrettyPetalFlowerShop/scripts.inc"
 	.include "data/maps/Route109_SeashoreHouse/scripts.inc"
