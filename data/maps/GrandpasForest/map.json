@@ -18,6 +18,11 @@
       "map": "MAP_GRANDPAS_FOREST_NORTH",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_GRANDPAS_FOREST_EAST",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
