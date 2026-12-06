@@ -17,14 +17,24 @@ PresentMart_EventScript_Intro::
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox PresentMart_Text_YearsLater, MSGBOX_DEFAULT
-	msgbox PresentMart_Text_Line7, MSGBOX_DEFAULT
-	applymovement LOCALID_MANAGER, Common_Movement_ExclamationMark
+	@ The manager shows up at the counter.
+	applymovement LOCALID_MANAGER, PresentMart_Movement_ManagerToCounter
 	waitmovement 0
-	msgbox PresentMart_Text_Line8, MSGBOX_DEFAULT
-	msgbox PresentMart_Text_Line9, MSGBOX_DEFAULT
+	msgbox PresentMart_Text_DaydreamingAgain, MSGBOX_DEFAULT
+	msgbox PresentMart_Text_HardAtWork, MSGBOX_DEFAULT
+	msgbox PresentMart_Text_LetterForYou, MSGBOX_DEFAULT
+	giveitem ITEM_LETTER
+	@ TODO(story): what happens after the letter (Shlok).
 	setvar VAR_STORY_INTRO_STATE, 3
 	releaseall
 	end
+
+PresentMart_Movement_ManagerToCounter:
+	walk_up
+	walk_up
+	walk_up
+	face_left
+	step_end
 
 PresentMart_EventScript_Manager::
 	msgbox PresentMart_Text_ManagerIdle, MSGBOX_NPC
@@ -51,17 +61,17 @@ PresentMart_Text_YearsLater:
 	.string "… … …\p"
 	.string "Years later…$"
 
-PresentMart_Text_Line7:
-	.string "{PLAYER}: (LINE 7)\n"
-	.string "Placeholder: thoughts behind the counter.$"
+PresentMart_Text_DaydreamingAgain:
+	.string "MANAGER: {PLAYER}!\n"
+	.string "Daydreaming again, huh?$"
 
-PresentMart_Text_Line8:
-	.string "MANAGER: (LINE 8)\n"
-	.string "Placeholder: {PLAYER}! Daydreaming again?$"
+PresentMart_Text_HardAtWork:
+	.string "{PLAYER}: No, sir! Hard at work!!!\p"
+	.string "I sold 8 MEGABALLS today.$"
 
-PresentMart_Text_Line9:
-	.string "MANAGER: (LINE 9)\n"
-	.string "Placeholder: back to work.$"
+PresentMart_Text_LetterForYou:
+	.string "MANAGER: Here. There is a letter\n"
+	.string "for you.$"
 
 PresentMart_Text_ManagerIdle:
 	.string "MANAGER: (IDLE LINE)\n"
