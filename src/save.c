@@ -710,11 +710,15 @@ static void UpdateSaveAddresses(void)
     }
 }
 
+static EWRAM_DATA bool8 sQuickSaveSumsValid = FALSE;
+static EWRAM_DATA u32 sQuickSaveSums[NUM_SECTORS_PER_SLOT] = {0};
+
 u8 HandleSavingData(u8 saveType)
 {
     u8 i;
     u32 *backupVar = gTrainerHillVBlankCounter;
 
+    sQuickSaveSumsValid = FALSE;
     gTrainerHillVBlankCounter = NULL;
     UpdateSaveAddresses();
     switch (saveType)
@@ -792,8 +796,81 @@ u8 TrySavingData(u8 saveType)
     }
 }
 
+// Fast save used by autosave. The first time (or after any other kind of save)
+// it writes a full save slot. After that it rewrites, in place, only the flash
+// sectors whose contents changed since the last quick save. A door warp usually
+// changes 2-3 of the 14 sectors, so this is several times faster.
+static u32 HashSaveSector(u16 sectorId, const struct SaveSectorLocation *locations)
+{
+    u16 i;
+    const u8 *data = locations[sectorId].data;
+    u16 size = locations[sectorId].size;
+    u32 hash = 2166136261u;
+
+    for (i = 0; i < SECTOR_SIZE; i++)
+        ((u8 *)&gSaveDataBuffer)[i] = 0;
+    for (i = 0; i < size; i++)
+        gSaveDataBuffer.data[i] = data[i];
+    CopyFromSaveBlock3(sectorId, &gSaveDataBuffer);
+    for (i = 0; i < SECTOR_DATA_SIZE + SAVE_BLOCK_3_CHUNK_SIZE; i++)
+        hash = (hash ^ ((u8 *)&gSaveDataBuffer)[i]) * 16777619u;
+    return hash;
+}
+
+u8 TrySavingDataQuick(void)
+{
+    u16 i;
+    u32 sums[NUM_SECTORS_PER_SLOT];
+
+    if (gFlashMemoryPresent != TRUE)
+    {
+        gSaveAttemptStatus = SAVE_STATUS_ERROR;
+        return SAVE_STATUS_ERROR;
+    }
+
+    UpdateSaveAddresses();
+    CopyPartyAndObjectsToSave();
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+        sums[i] = HashSaveSector(i, gRamSaveSectorLocations);
+
+    if (!sQuickSaveSumsValid)
+    {
+        u8 status = TrySavingData(SAVE_NORMAL); // clears sQuickSaveSumsValid
+        if (status != SAVE_STATUS_OK)
+            return status;
+    }
+    else
+    {
+        u32 *backupVar = gTrainerHillVBlankCounter;
+        gTrainerHillVBlankCounter = NULL;
+        for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+        {
+            if (sums[i] != sQuickSaveSums[i])
+            {
+                gReadWriteSector = &gSaveDataBuffer;
+                HandleWriteSector(i, gRamSaveSectorLocations);
+            }
+        }
+        gTrainerHillVBlankCounter = backupVar;
+        if (gDamagedSaveSectors)
+        {
+            sQuickSaveSumsValid = FALSE;
+            DoSaveFailedScreen(SAVE_NORMAL);
+            gSaveAttemptStatus = SAVE_STATUS_ERROR;
+            return SAVE_STATUS_ERROR;
+        }
+    }
+
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+        sQuickSaveSums[i] = sums[i];
+    sQuickSaveSumsValid = TRUE;
+    gSaveAttemptStatus = SAVE_STATUS_OK;
+    return SAVE_STATUS_OK;
+}
+
 bool8 LinkFullSave_Init(void)
 {
+    sQuickSaveSumsValid = FALSE;
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
     UpdateSaveAddresses();
@@ -835,6 +912,7 @@ bool8 LinkFullSave_SetLastSectorSignature(void)
 
 bool8 WriteSaveBlock2(void)
 {
+    sQuickSaveSumsValid = FALSE;
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
 
@@ -880,6 +958,7 @@ u8 LoadGameSave(u8 saveType)
 {
     u8 status;
 
+    sQuickSaveSumsValid = FALSE;
     if (gFlashMemoryPresent != TRUE)
     {
         gSaveFileStatus = SAVE_STATUS_NO_FLASH;
@@ -892,6 +971,14 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        if (status == SAVE_STATUS_OK)
+        {
+            // The loaded slot now matches RAM, so the next autosave can be a quick one.
+            u16 i;
+            for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+                sQuickSaveSums[i] = HashSaveSector(i, gRamSaveSectorLocations);
+            sQuickSaveSumsValid = TRUE;
+        }
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;

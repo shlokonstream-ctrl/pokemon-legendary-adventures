@@ -2013,7 +2013,7 @@ static void TryAutoSave(void)
     else
     {
         SaveMapView();
-        TrySavingData(SAVE_NORMAL);
+        TrySavingDataQuick();
     }
 }
 
