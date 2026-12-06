@@ -53,8 +53,8 @@
 
 #define FLAG_HIDE_FLASHBACK_DRATINI    0x20 // Hides the Dratini in the opening flashback
 #define FLAG_HIDE_FLASHBACK_FEEBAS     0x21 // Hides the Feebas Grandpa fishes up in the opening flashback
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
+#define FLAG_HIDE_LAB_WORKERS          0x22 // Hides the other lab workers until the first quest is done
+#define FLAG_HIDE_LAB_STARTER_BALLS    0x23 // Hides the five starter Poke Balls in the lab
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag
 #define FLAG_UNUSED_0x026    0x26 // Unused Flag

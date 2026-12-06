@@ -26,7 +26,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GrandpasLab_EventScript_Worker1",
-      "flag": "0"
+      "flag": "FLAG_HIDE_LAB_WORKERS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_2",
@@ -39,7 +39,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GrandpasLab_EventScript_Worker2",
-      "flag": "0"
+      "flag": "FLAG_HIDE_LAB_WORKERS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
@@ -51,8 +51,79 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GrandpasLab_EventScript_Worker3",
-      "flag": "0"
+      "script": "GrandpasLab_EventScript_Assistant",
+      "flag": "0",
+      "local_id": "LOCALID_GRANDPAS_LAB_ASSISTANT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GrandpasLab_EventScript_BallGrowlithe",
+      "flag": "FLAG_HIDE_LAB_STARTER_BALLS",
+      "local_id": "LOCALID_GRANDPAS_LAB_BALL_GROWLITHE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GrandpasLab_EventScript_BallWooper",
+      "flag": "FLAG_HIDE_LAB_STARTER_BALLS",
+      "local_id": "LOCALID_GRANDPAS_LAB_BALL_WOOPER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GrandpasLab_EventScript_BallShinx",
+      "flag": "FLAG_HIDE_LAB_STARTER_BALLS",
+      "local_id": "LOCALID_GRANDPAS_LAB_BALL_SHINX"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GrandpasLab_EventScript_BallSandile",
+      "flag": "FLAG_HIDE_LAB_STARTER_BALLS",
+      "local_id": "LOCALID_GRANDPAS_LAB_BALL_SANDILE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GrandpasLab_EventScript_BallPikipek",
+      "flag": "FLAG_HIDE_LAB_STARTER_BALLS",
+      "local_id": "LOCALID_GRANDPAS_LAB_BALL_PIKIPEK"
     }
   ],
   "warp_events": [
